@@ -105,4 +105,24 @@ android_app {
     manifest: "AndroidManifest.xml",
     additional_manifests: [":WallpaperPicker2_Manifest"],
     overrides: ["WallpaperPicker2"],
+    required: [
+        "default_permissions_com.android.wallpaper",
+        "privapp_allowlist_com.android.wallpaper"
+    ],
+}
+
+prebuilt_etc {
+    name: "default_permissions_com.android.wallpaper",
+    system_ext_specific: true,
+    src: "default_permissions_com.android.wallpaper.xml",
+    sub_dir: "default-permissions",
+    filename_from_src: true,
+}
+
+prebuilt_etc {
+    name: "privapp_allowlist_com.android.wallpaper",
+    system_ext_specific: true,
+    src: "privapp_allowlist_com.android.wallpaper.xml",
+    sub_dir: "permissions",
+    filename_from_src: true,
 }
