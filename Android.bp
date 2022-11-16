@@ -107,7 +107,8 @@ android_app {
     overrides: ["WallpaperPicker2"],
     required: [
         "default_permissions_com.android.wallpaper",
-        "privapp_allowlist_com.android.wallpaper"
+        "privapp_allowlist_com.android.wallpaper",
+        "FairphoneThemesStub"
     ],
 }
 
