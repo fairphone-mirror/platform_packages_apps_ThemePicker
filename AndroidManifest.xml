@@ -9,6 +9,8 @@
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"/>
     <uses-permission android:name="android.permission.SET_WALLPAPER_COMPONENT" />
     <uses-permission android:name="android.permission.READ_DEVICE_CONFIG" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.MODIFY_DAY_NIGHT_MODE" />
     <uses-permission android:name="android.permission.CUSTOMIZE_SYSTEM_UI" />
 
@@ -38,11 +40,33 @@
         <intent>
             <action android:name="com.android.launcher3.action.PARTNER_CUSTOMIZATION" />
         </intent>
+<<<<<<< HEAD
         <!-- Intent filter used to query the launcher Activity for grid preview metadata -->
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.HOME" />
         </intent>
+=======
+        <package
+            android:name="com.android.launcher3" />
+        <package
+            android:name="com.google.android.apps.photos" />
+
+        <intent>
+            <action
+                android:name="android.intent.action.MAIN" />
+            <category
+                android:name="android.intent.category.HOME" />
+        </intent>
+
+        <intent>
+            <action
+                android:name="com.google.android.apps.wallpaper.action.WALLPAPER_CREATION" />
+        </intent>
+
+        <package
+            android:name="com.android.customization.themes" />
+>>>>>>> 02cda030... FP5-459 [FP5][New Feature]Enable Monochome app icons(add ThemePicker code )
     </queries>
 
     <application
