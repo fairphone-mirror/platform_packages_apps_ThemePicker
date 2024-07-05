@@ -50,7 +50,6 @@
             android:name="com.android.launcher3" />
         <package
             android:name="com.google.android.apps.photos" />
-
         <intent>
             <action
                 android:name="android.intent.action.MAIN" />
@@ -86,7 +85,7 @@
             android:resizeableActivity="false"
             android:screenOrientation="portrait"
             android:theme="@style/CustomizationTheme.NoActionBar"
-            android:exported="false"/>
+            android:exported="true"/>
 
         <activity
             tools:node="replace"
@@ -94,7 +93,7 @@
             android:label="@string/app_name"
             android:resizeableActivity="false"
             android:theme="@style/CustomizationTheme.NoActionBar"
-            android:exported="false"/>
+            android:exported="true"/>
 
         <activity
             tools:node="replace"
@@ -103,7 +102,7 @@
             android:relinquishTaskIdentity="true"
             android:resizeableActivity="false"
             android:theme="@style/CustomizationTheme.NoActionBar"
-            android:exported="false"/>
+            android:exported="true"/>
 
         <activity-alias
             android:name="com.android.customization.picker.CustomizationPickerActivity"
