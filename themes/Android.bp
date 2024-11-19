@@ -26,7 +26,7 @@ android_app {
     optimize: {
         enabled: false,
     },
-
+    resource_dirs: ["res"],
     aaptflags: ["--auto-add-overlay"],
 
     sdk_version: "current",
