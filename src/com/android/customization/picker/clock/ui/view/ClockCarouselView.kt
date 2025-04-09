@@ -37,6 +37,7 @@ import com.android.systemui.plugins.clocks.ClockController
 import com.android.themepicker.R
 import com.android.wallpaper.picker.FixedWidthDisplayRatioFrameLayout
 import java.lang.Float.max
+import com.android.wallpaper.util.ScreenSizeCalculator
 
 class ClockCarouselView(context: Context, attrs: AttributeSet) : FrameLayout(context, attrs) {
 
@@ -497,7 +498,9 @@ class ClockCarouselView(context: Context, attrs: AttributeSet) : FrameLayout(con
                 if (isMiddleView) {
                     it.pivotX = getCenteredHostViewPivotX(it)
                     it.pivotY = 0F
-                    clockView.translationX = 0F
+                    val screenSize = ScreenSizeCalculator.getInstance().getScreenSize(it.getDisplay())
+                    clockView.translationX = (screenSize.x - clockView.width) / 2F - clockView.left
+                    android.util.Log.d("ClockHostView", "clockView.left: (${clockView.left})")
                     clockView.translationY = 0F
                 } else {
                     it.pivotX = it.width / 2F
