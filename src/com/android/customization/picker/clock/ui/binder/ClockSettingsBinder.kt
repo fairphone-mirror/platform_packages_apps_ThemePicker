@@ -52,6 +52,7 @@ import com.android.wallpaper.picker.option.ui.binder.OptionItemBinder
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.launch
+import com.android.wallpaper.util.ScreenSizeCalculator
 
 /** Bind between the clock settings screen and its view model. */
 object ClockSettingsBinder {
@@ -238,6 +239,8 @@ object ClockSettingsBinder {
                                     clockHostView.doOnPreDraw {
                                         it.pivotX = ClockCarouselView.getCenteredHostViewPivotX(it)
                                         it.pivotY = 0F
+                                        val screenSize = ScreenSizeCalculator.getInstance().getScreenSize(it.getDisplay())
+                                        clockView.translationX = (screenSize.x - clockView.width) / 2F - clockView.left
                                     }
                                 }
                             }
