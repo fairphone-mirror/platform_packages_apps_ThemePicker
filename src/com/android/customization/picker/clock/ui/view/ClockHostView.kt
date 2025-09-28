@@ -3,8 +3,10 @@ package com.android.customization.picker.clock.ui.view
 import android.content.Context
 import android.util.AttributeSet
 import android.view.View
+import android.view.Gravity
 import android.view.View.MeasureSpec.EXACTLY
 import android.widget.FrameLayout
+import android.widget.TextView
 import com.android.wallpaper.util.ScreenSizeCalculator
 
 /**
@@ -49,5 +51,9 @@ class ClockHostView(context: Context, attrs: AttributeSet?) : FrameLayout(contex
             MeasureSpec.makeMeasureSpec(screenSize.y, EXACTLY),
             heightUsed,
         )
+        if(child is TextView){
+            val timeTextView = child as TextView
+            timeTextView.gravity = Gravity.CENTER_HORIZONTAL
+        }
     }
 }
