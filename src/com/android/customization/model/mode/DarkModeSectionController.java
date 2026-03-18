@@ -46,6 +46,7 @@ import com.android.wallpaper.system.UiModeManagerWrapper;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import com.google.android.material.materialswitch.MaterialSwitch;
 
 /** Section for dark theme toggle that controls if this section will be shown visually. */
 public class DarkModeSectionController implements
@@ -130,7 +131,7 @@ public class DarkModeSectionController implements
         if (context == null) {
             return;
         }
-        Switch switchView = mDarkModeSectionView.findViewById(R.id.dark_mode_toggle);
+        MaterialSwitch switchView = mDarkModeSectionView.findViewById(R.id.dark_mode_toggle);
         if (!switchView.isEnabled()) {
             Toast disableToast = Toast.makeText(mContext,
                     mContext.getString(R.string.mode_disabled_msg), Toast.LENGTH_SHORT);

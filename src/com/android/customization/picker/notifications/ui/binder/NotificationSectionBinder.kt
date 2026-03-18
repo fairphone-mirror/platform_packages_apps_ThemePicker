@@ -27,6 +27,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.android.customization.picker.notifications.ui.viewmodel.NotificationSectionViewModel
 import com.android.themepicker.R
 import kotlinx.coroutines.launch
+import com.google.android.material.materialswitch.MaterialSwitch
 
 /**
  * Binds between view and view-model for a section that lets the user control notification settings.
@@ -38,7 +39,8 @@ object NotificationSectionBinder {
         viewModel: NotificationSectionViewModel,
         lifecycleOwner: LifecycleOwner,
     ) {
-        val switch: Switch = view.requireViewById(R.id.switcher)
+        val switch: MaterialSwitch =
+            view.requireViewById(R.id.switcher)
 
         view.setOnClickListener { viewModel.onClicked() }
 
