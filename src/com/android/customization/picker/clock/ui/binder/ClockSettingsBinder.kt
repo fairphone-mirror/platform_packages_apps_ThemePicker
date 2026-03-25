@@ -51,6 +51,7 @@ import com.android.wallpaper.picker.option.ui.binder.OptionItemBinder
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
 import com.android.wallpaper.util.ScreenSizeCalculator
 
 /** Bind between the clock settings screen and its view model. */
@@ -241,12 +242,8 @@ object ClockSettingsBinder {
                                     clockSizeRadioGroup.setOnCheckedChangeListener(
                                         onCheckedChangeListener
                                     )
-                                    clockHostView.doOnPreDraw {
-                                        it.pivotX = ClockCarouselView.getCenteredHostViewPivotX(it)
-                                        it.pivotY = 0F
-                                        val screenSize = ScreenSizeCalculator.getInstance().getScreenSize(it.getDisplay())
-                                        clockView.translationX = (screenSize.x - clockView.width) / 2F - clockView.left
-                                    }
+                                    android.util.Log.d("ClockHostView", "ClockSize.SMALL-clockView.left: (${clockView.left})")
+                                    doTaskWithDelay(10,clockView,clockHostView)
                                 }
                             }
                         }
@@ -281,6 +278,21 @@ object ClockSettingsBinder {
                 }
             }
         )
+    }
+
+    suspend fun doTaskWithDelay(count: Int,clockView: View,clockHostView: ViewGroup ) {
+        if (count <= 0) return
+        if(clockView.width != 0){
+            clockHostView.doOnPreDraw {
+                it.pivotX = ClockCarouselView.getCenteredHostViewPivotX(it)
+                it.pivotY = 0F
+                val screenSize = ScreenSizeCalculator.getInstance().getScreenSize(it.getDisplay())
+                clockView.translationX = (screenSize.x - clockView.width) / 2F - clockView.left
+            }
+        } else {
+            delay(10)
+            doTaskWithDelay(count - 1,clockView,clockHostView)
+        }
     }
 
     private fun getRadioText(
